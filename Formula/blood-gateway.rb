@@ -1,15 +1,15 @@
 class BloodGateway < Formula
-  desc "Drop-in AI agent MCP guardrail gateway backed by 8 Blood 0.0.25 WASM engines"
+  desc "Drop-in AI agent MCP guardrail gateway backed by 9 Blood 0.0.25 WASM engines"
   homepage "https://github.com/lestercrafton/blood-gateway"
-  url "https://github.com/lestercrafton/blood-gateway/releases/download/v0.1.0/lestercrafton-blood-gateway-0.1.0.tgz"
-  sha256 "1517247461bd4bc930f434ff15ec55e5af13b24ae573fc842191855657658f49"
+  url "https://github.com/lestercrafton/blood-gateway/releases/download/v0.2.0/lestercrafton-blood-gateway-0.2.0.tgz"
+  sha256 "e42db4bf09aaa12dca0855d4a88ead24471b3cd0864f8d349a6b87861d48a2d0"
   license any_of: ["MIT", "Apache-2.0"]
 
   depends_on "node"
 
   resource "wasm" do
-    url "https://github.com/lestercrafton/blood-gateway/releases/download/v0.1.0/blood-gateway-wasm-v0.1.0.tar.gz"
-    sha256 "dd944a0d88a0374a580de2f22cac41d15cb60b9745cbe17ab75b2ec6b4e73dc8"
+    url "https://github.com/lestercrafton/blood-gateway/releases/download/v0.2.0/blood-gateway-wasm-v0.2.0.tar.gz"
+    sha256 "46d146d3828695a8c41e18d64315ea2af522fa2ba079a34308e22906c84f3506"
   end
 
   def install
@@ -26,7 +26,7 @@ class BloodGateway < Formula
   end
 
   test do
-    assert_match "blood-gateway 0.1.0", shell_output("#{bin}/blood-gateway --version")
+    assert_match "blood-gateway 0.2.0", shell_output("#{bin}/blood-gateway --version")
     output = shell_output("#{bin}/blood-gateway doctor")
     assert_match '"ok": true', output
   end
